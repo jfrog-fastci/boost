@@ -1,0 +1,17 @@
+[Unit]
+Description=Boost Adoption Dashboard (Vite preview)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/boost-git/boost-cli/adoption
+# `--bun` forces Bun's runtime so we don't hit Node version requirements
+# from Vite (Vite 8 needs Node >= 20.19; system node on the host is 20.18).
+ExecStart=%h/.bun/bin/bun --bun run vite preview --host 0.0.0.0 --port 9090 --strictPort
+Restart=always
+RestartSec=5
+Environment=PATH=%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=default.target
